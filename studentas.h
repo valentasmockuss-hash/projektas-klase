@@ -1,5 +1,6 @@
 #ifndef STUDENTAS_H
 #define STUDENTAS_H
+#include "zmogus.h"
 
 #include <string>
 #include <vector>

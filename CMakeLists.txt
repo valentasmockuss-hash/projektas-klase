@@ -10,6 +10,7 @@ add_executable(studentai
     funkcijos.cpp
     funkcijos.h
     studentas.h
+    zmogus.h
     studentas.cpp
 )
 if(MSVC)
