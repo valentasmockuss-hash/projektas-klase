@@ -5,6 +5,7 @@
 #include <vector>
 #include <utility>
 #include <ostream>
+#include <istream>
 
 class Studentas {
 private:
@@ -47,4 +48,5 @@ public:
     }
 };
 std::ostream&operator<<(std::ostream& isvestis, const Studentas& s);
+std::istream& operator>>(std::istream& ivestis, Studentas&s);
 #endif

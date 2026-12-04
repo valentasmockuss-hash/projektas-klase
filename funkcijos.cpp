@@ -236,46 +236,30 @@ bool skaitytiFailaBendrai(const string& kelias, Konteineris& studentai){
     }
     Konteineris nuskaityti;
     size_t numeris=1;
-        while (getline(failas, eilute)) {
+    while (getline(failas, eilute)) {
         ++numeris;
-
-        if (eilute.find_first_not_of(" \t\r") == string::npos) {
+        if (eilute.find_first_not_of(" \t\r")==string::npos) {
             continue;
         }
-
         istringstream srautas(eilute);
-        string vardas, pavarde;
-        vector<int> nd;
+        Studentas s;
 
-        bool tinkama = static_cast<bool>(
-            srautas >> vardas >> pavarde
-        );
-        if (pavardePirma) swap(vardas, pavarde);
-
-        while (srautas >> zodis) {
-            int pazymys;
-
-            if (!sveikasSkaicius(zodis, pazymys)
-                || pazymys < 0 || pazymys > 10) {
-                tinkama = false;
-                break;
-            }
-            nd.push_back(pazymys);
-        }
-        if (!tinkama || nd.size() != antraste.size() - 2) {
-            cout << "Netinkami duomenys eiluteje "
-                 << numeris << ".\n";
+        if (!(srautas >> s)
+            || s.getNd().size() !=antraste.size()-3) {
+            cout<<"Netinkami duomenys eiluteje "
+                <<numeris<<".\n";
             return false;
         }
-        int egzaminas = nd.back();
-        nd.pop_back();
+        if (pavardePirma) {
+            s = Studentas(
+                s.getPavarde(),
+                s.getVardas(),
+                s.getNd(),
+                s.getEgzaminas()
+            );
+        }
 
-        nuskaityti.emplace_back(
-            std::move(vardas),
-            std::move(pavarde),
-            std::move(nd),
-            egzaminas
-        );
+        nuskaityti.push_back(std::move(s));
     }
     if (!failas.eof() || nuskaityti.empty()){
         cout<<"Failas tuscias arba jo nuskaityti nepavyko.\n";
@@ -333,7 +317,7 @@ bool generuotiFaila(int kiek, mt19937&generatorius) {
 
     for (int i = 1; i <= kiek; ++i) {
         vector<int> nd;
-        
+
         for (int j = 0; j < ndKiekis; ++j) {
             nd.push_back(pazymys(generatorius));
         }
