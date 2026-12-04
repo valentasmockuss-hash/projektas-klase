@@ -3,34 +3,37 @@
 #include <iostream>
 
 Studentas::Studentas(const Studentas& kitas)
-    :vardas_(kitas.vardas_),
-    pavarde_(kitas.pavarde_),
-    nd_(kitas.nd_),
-    egzaminas_(kitas.egzaminas_) {}
+    : Zmogus(kitas),
+      nd_(kitas.nd_),
+      egzaminas_(kitas.egzaminas_) {}
 
-Studentas& Studentas::operator=(const Studentas& kitas){
-    if (this !=&kitas) {
-        vardas_=kitas.vardas_;
-        pavarde_=kitas.pavarde_;
-        nd_=kitas.nd_;
-        egzaminas_=kitas.egzaminas_;
+Studentas& Studentas::operator=(const Studentas& kitas) {
+    if (this != &kitas) {
+        Zmogus::operator=(kitas);
+        nd_ = kitas.nd_;
+        egzaminas_ = kitas.egzaminas_;
     }
+
     return *this;
 }
+
 Studentas::~Studentas() {
 #ifdef STUDENTAS_DEMO
-    std::cout<<"[Destruktorius] "<<vardas_<<' '<<pavarde_<<'\n';
+    std::cout<<"[Destruktorius] "<<getVardas()<<' '<<getPavarde()<<'\n';
 #endif
 }
 
-std::ostream& operator<<(std::ostream& isvestis, const Studentas& s) {
-    isvestis<<s.getVardas()<<' '<<s.getPavarde();
+void Studentas::spausdinti(std::ostream& isvestis) const {
+    isvestis<<getVardas()<<' '<<getPavarde();
 
-    for (int pazymys : s.getNd()) {
+    for (int pazymys : nd_) {
         isvestis<<' '<<pazymys;
     }
-    isvestis<<' '<<s.getEgzaminas();
+    isvestis<<' '<<egzaminas_;
+}
 
+std::ostream& operator<<(std::ostream& isvestis, const Studentas& s) {
+    s.spausdinti(isvestis);
     return isvestis;
 }
 
