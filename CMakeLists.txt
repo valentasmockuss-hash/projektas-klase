@@ -10,6 +10,7 @@ add_executable(studentai
     funkcijos.cpp
     funkcijos.h
     studentas.h
+    studentas.cpp
 )
 if(MSVC)
     target_compile_options(studentai PRIVATE /W4 /utf-8)

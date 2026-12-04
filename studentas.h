@@ -24,13 +24,13 @@ public:
           nd_(std::move(nd)),
           egzaminas_(egzaminas) {}
 
-    Studentas(const Studentas&) = default;
-    Studentas& operator=(const Studentas&) = default;
+    Studentas(const Studentas& kitas);
+    Studentas& operator=(const Studentas& kitas);
 
     Studentas(Studentas&&) noexcept = default;
     Studentas& operator=(Studentas&&) noexcept = default;
 
-    ~Studentas() = default;
+    ~Studentas();
     
     const std::string& getVardas() const {
         return vardas_;
