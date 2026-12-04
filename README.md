@@ -1,3 +1,142 @@
+STUDENTŲ PAŽYMIŲ APDOROJIMAS 1.2
+
+VERSIJOS PAKEITIMAI
+
+V1.2 realizuota Studentas klasės trijų metodų taisyklė ir perkrauti įvesties bei išvesties operatoriai.
+
+Išlieka pažymių skaičiavimas, vector ir list konteineriai, failų generavimas, skirstymo strategijos ir spartos tyrimas.
+
+TRIJŲ METODŲ TAISYKLĖ
+
+| Metodas | Paskirtis | Panaudojimo pavyzdys |
+|---|---|---|
+| Kopijavimo konstruktorius | Sukuria naują objektą, nukopijuodamas kito objekto laukus. | `Studentas b(a);` |
+| Kopijavimo priskyrimas | Nukopijuoja duomenis į jau egzistuojantį objektą. Patikrina priskyrimą sau pačiam. | `b = a;` |
+| Destruktorius | Vykdomas naikinant objektą. String ir vector nariai savo atmintį atlaisvina automatiškai. | Objekto gyvavimo srities pabaigoje. |
+
+Metodai deklaruoti studentas.h ir realizuoti studentas.cpp.
+
+Kopijuojant ND vektorių sukuriama atskira pažymių saugykla. Vieno studento pakeitimas nepakeičia jo kopijų.
+
+Išlaikytos ir numatytosios perkėlimo operacijos su noexcept.
+
+ĮVESTIES IR IŠVESTIES OPERATORIAI:
+
+| Operatorius | Paskirtis | Pavyzdys |
+|---|---|---|
+| `operator>>` | Perskaito vieną studento įrašą iš įvesties srauto. | `cin >> s;` arba `srautas >> s;` |
+| `operator<<` | Išveda studento duomenis į išvesties srautą. | `cout << s;` arba `failas << s;` |
+
+Abu operatoriai grąžina nuorodą į srautą.
+
+Studento įrašo formatas:
+
+```text
+Vardas Pavarde ND1 ND2 ... Egzaminas
+```
+
+Pavyzdys:
+
+```text
+Jonas Jonaitis 2 4 6
+```
+
+Šiame įraše ND pažymiai yra 2 ir 4, egzaminas — 6.
+
+Įvesties operatorius reikalauja vardo, pavardės, bent vieno ND pažymio ir egzamino. Pažymiai turi būti sveikieji skaičiai nuo 0 iki 10.
+
+Netinkamai įvesčiai nustatomas failbit. Studento objektas pakeičiamas tik sėkmingai patikrinus visą įrašą.
+
+Išvesties operatorius neprideda naujos eilutės: ją nurodo kvietėjas.
+
+ĮVESTIES IR IŠVESTIES NAUDOJIMAS PROGRAMOJE
+
+| Veiksmas | Realizacija |
+|---|---|
+| Rankinis įvedimas | 1 meniu punkte visa studento eilutė skaitoma naudojant `cin >> s`. Po netinkamos įvesties leidžiama kartoti. |
+| Automatinis generavimas | 3 punkte sugeneruojami vieno studento pažymiai. 6 punkte sugeneruojamas studentų failas, įrašai išvedami su `failas << s`. |
+| Skaitymas iš failo | 4 punkte perskaitoma antraštė, o duomenų eilutės apdorojamos naudojant `srautas >> s`. Tikrinamas ND skaičiaus atitikimas antraštei. |
+| Išvedimas į ekraną | Įvestas studentas išvedamas naudojant `cout << s`. 2 punkte pateikiama galutinių balų lentelė. |
+| Išvedimas į failą | Generuojami studentų įrašai naudoja `operator<<`. 5 punkte išsaugoma rezultatų lentelė, 7 punkte — suskirstytos grupės. |
+
+Galutinių balų lentelės išvedamos atskiromis formatavimo funkcijomis. Operatorius << išveda studento pradinius duomenis.
+
+KOMPILIAVIMAS IR PALEIDIMAS
+
+Reikalingas C++17 palaikantis g++.
+
+Pagrindinė programa:
+
+```powershell
+g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic v0.1_projektas.cpp funkcijos.cpp studentas.cpp -o studentai.exe
+.\studentai.exe
+```
+
+Trijų metodų demonstracija:
+
+```powershell
+g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -DSTUDENTAS_DEMO demonstracija.cpp studentas.cpp -o studentas_demo.exe
+.\studentas_demo.exe
+```
+
+STUDENTAS_DEMO parinktis įjungia destruktoriaus pranešimus. Pagrindinė programa kompiliuojama be šios parinkties.
+
+CMAKE WINDOWS 
+
+Reikalingi CMake, g++ ir mingw32-make.
+
+```powershell
+cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+cmake --install build --prefix "$PWD/diegimas"
+```
+
+Paleidimas:
+
+```powershell
+.\diegimas\bin\studentai.exe
+.\diegimas\bin\studentas_demo.exe
+```
+
+DEMONSTRACIJA IR PATIKROS
+
+| Patikra | Tikėtinas rezultatas |
+|---|---|
+| Kopijavimo konstruktorius | Naujas objektas turi originalo duomenis. |
+| Kopijavimo priskyrimas | Esamas objektas gauna originalo duomenis. |
+| Originalo pakeitimas | Anksčiau sukurtos kopijos nepasikeičia. |
+| ND saugyklų palyginimas | Dviejų kopijų ND vektorių duomenų adresai skiriasi. |
+| Priskyrimas sau pačiam | Duomenys išlieka tokie patys. |
+| Bloko pabaiga | Sunaikinami keturi studentai, išvedami keturi destruktoriaus pranešimai. |
+| Įrašas `Jonas Jonaitis 2 4 11` | Atmetamas, nes egzaminas viršija 10. |
+| Įrašas `Jonas Jonaitis 2 4 6` | Priimamas, galutinis balas pagal vidurkį ir medianą yra 4.80. |
+
+Demonstracijoje objektai sunaikinami atvirkštine jų sukūrimo tvarka. Sėkmingos demonstracijos grąžinimo kodas — 0.
+
+TRIJŲ METODŲ DEMONSTRACIJA
+
+![Kopijavimo, priskyrimo ir destruktoriaus demonstracija](vaizdai/v12_demonstracija.png)
+
+RANKINIO ĮVEDIMO TIKRINIMAS
+
+![Netinkama ir teisinga studento įvestis](vaizdai/v12_ivestis.png)
+
+BANDOMASIS FAILAS:
+
+Failo strategiju_testas.txt turinys:
+
+```text
+Vardas Pavarde ND1 Egzaminas
+Jonas Jonaitis 2 2
+Ona Onaite 8 8
+Petras Petraitis 5 5
+```
+
+Nuskaičius ir suskirsčius pagal vidurkį turi būti 1 vargšiukas ir 2 kietiakai. Lygiai 5 balus gavęs studentas priskiriamas kietiakams.
+
+
+
+
 STUDENTU PAZYMIU APDOROJIMAS 1.1
 
 KAS PAKEISTA 1.1
