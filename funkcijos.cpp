@@ -105,13 +105,9 @@ bool ivestiStudentaBendrai(Konteineris& studentai) {
     );
     const Studentas& irasytas = studentai.back();
 
-    cout << "Ivestas studentas: " << irasytas.getVardas()
-         << ' ' << irasytas.getPavarde() << "\nND: ";
-    for (int pazymys : irasytas.getNd()) {
-        cout << pazymys << ' ';
-    }
-    cout << "\nEgzaminas: " << irasytas.getEgzaminas()
-         << "\nAdresas atmintyje: " << &irasytas << '\n';
+        cout<<"Ivestas studentas (vardas pavarde ND... egzaminas):\n"
+            << irasytas << '\n';
+        cout<<"Adresas atmintyje: "<<&irasytas<<'\n';
 
     return true;
 }
@@ -335,13 +331,19 @@ bool generuotiFaila(int kiek, mt19937&generatorius) {
     }
     failas<<" Egzaminas\n";
 
-    for(int i=1; i<=kiek; ++i){
-        failas<<"Vardas"<<i<<" Pavarde" << i;
-
-        for(int j=0; j<ndKiekis; ++j){
-            failas<< ' '<< pazymys(generatorius);
+    for (int i = 1; i <= kiek; ++i) {
+        vector<int> nd;
+        
+        for (int j = 0; j < ndKiekis; ++j) {
+            nd.push_back(pazymys(generatorius));
         }
-        failas<< ' ' <<pazymys(generatorius)<<'\n';
+        Studentas s(
+            "Vardas" + to_string(i),
+            "Pavarde" + to_string(i),
+            std::move(nd),
+            pazymys(generatorius)
+        );
+        failas<<s<<'\n';
     }
     failas.close();
     auto pabaiga=chrono::steady_clock::now();

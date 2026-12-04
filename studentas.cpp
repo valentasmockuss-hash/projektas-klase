@@ -16,3 +16,14 @@ Studentas& Studentas::operator=(const Studentas& kitas){
     return *this;
 }
 Studentas::~Studentas() {}
+
+std::ostream& operator<<(std::ostream& isvestis, const Studentas& s) {
+    isvestis<<s.getVardas()<<' '<<s.getPavarde();
+
+    for (int pazymys : s.getNd()) {
+        isvestis<<' '<<pazymys;
+    }
+    isvestis<<' '<<s.getEgzaminas();
+
+    return isvestis;
+}
