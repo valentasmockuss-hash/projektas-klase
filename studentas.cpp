@@ -39,7 +39,7 @@ std::istream& operator>>(std::istream&ivestis, Studentas& s){
 
     if (!(srautas>>vardas>>pavarde)){
         ivestis.setstate(std::ios::failbit);
-        return isvestis;
+        return ivestis;
     }
     while(srautas>>zodis){
         std::istringstream pazymioSrautas(zodis);

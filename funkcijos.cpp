@@ -68,48 +68,29 @@ double galutinis(double ndRezultatas, int egzaminas){
 }
 template <typename Konteineris>
 bool ivestiStudentaBendrai(Konteineris& studentai) {
-    string vardas, pavarde;
-    vector<int> nd;
+    Studentas s;
 
-    if (!ivestiVarda("Vardas: ", vardas)) return false;
-    if (!ivestiVarda("Pavarde: ", pavarde)) return false;
-
-    cout << "Veskite po viena ND pazymi (0-10). Tuscia eilute baigia ivedima.\n";
-    string eilute;
+    cout << "Iveskite viena eilute: Vardas Pavarde ND1 ND2 ... Egzaminas\n"
+         << "Pavyzdys: Jonas Jonaitis 2 4 6\n"
+         << "Reikia bent vieno ND pazymio. Visi pazymiai nuo 0 iki 10.\n";
 
     while (true) {
-        cout << "ND" << nd.size() + 1 << ": ";
-        if (!getline(cin, eilute)) return false;
+        cout << "Studentas: ";
 
-        if (eilute.find_first_not_of(" \t\r") == string::npos) {
-            if (!nd.empty()) break;
-            cout << "Reikia bent vieno namu darbo pazymio.\n";
-            continue;
+        if (cin>>s) {
+            studentai.push_back(std::move(s));
+            const Studentas& irasytas = studentai.back();
+
+            cout<<"Ivestas studentas: "<<irasytas<<'\n';
+            cout<<"Adresas atmintyje: "<<&irasytas<<'\n';
+            return true;
         }
-        int pazymys;
-        if (sveikasSkaicius(eilute, pazymys)
-            && pazymys >= 0 && pazymys <= 10) {
-            nd.push_back(pazymys);
-        } else {
-            cout << "Netinkamas pazymys. Iveskite sveikaji skaiciu nuo 0 iki 10.\n";
-        }
+
+        if (cin.eof() || cin.bad()) return false;
+
+        cin.clear();
+        cout << "Netinkami duomenys. Iveskite visa eilute is naujo.\n";
     }
-    int egzaminas = ivestiSkaiciu(
-        "Egzamino pazymys (0-10): ", 0, 10);
-    if (egzaminas == -1) return false;
-    studentai.emplace_back(
-        std::move(vardas),
-        std::move(pavarde),
-        std::move(nd),
-        egzaminas
-    );
-    const Studentas& irasytas = studentai.back();
-
-        cout<<"Ivestas studentas (vardas pavarde ND... egzaminas):\n"
-            << irasytas << '\n';
-        cout<<"Adresas atmintyje: "<<&irasytas<<'\n';
-
-    return true;
 }
 
 bool ivestiStudenta(vector<Studentas>& studentai){
