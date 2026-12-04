@@ -19,3 +19,12 @@ else()
 endif()
 
 install(TARGETS studentai RUNTIME DESTINATION bin)
+
+add_executable(studentas_demo
+    demonstracija.cpp
+    studentas.cpp
+)
+
+target_compile_definitions(studentas_demo PRIVATE STUDENTAS_DEMO)
+
+install(TARGETS studentas_demo RUNTIME DESTINATION bin)

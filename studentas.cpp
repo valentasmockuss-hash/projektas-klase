@@ -1,5 +1,6 @@
 #include "studentas.h"
 #include <sstream>
+#include <iostream>
 
 Studentas::Studentas(const Studentas& kitas)
     :vardas_(kitas.vardas_),
@@ -16,7 +17,11 @@ Studentas& Studentas::operator=(const Studentas& kitas){
     }
     return *this;
 }
-Studentas::~Studentas() {}
+Studentas::~Studentas() {
+#ifdef STUDENTAS_DEMO
+    std::cout<<"[Destruktorius] "<<vardas_<<' '<<pavarde_<<'\n';
+#endif
+}
 
 std::ostream& operator<<(std::ostream& isvestis, const Studentas& s) {
     isvestis<<s.getVardas()<<' '<<s.getPavarde();
