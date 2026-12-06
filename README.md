@@ -450,3 +450,161 @@ EKRANO NUOTRAUKOS
 ![Kompiliavimas ir paleidimas](vaizdai/paleidimas.png)
 
 ![Spartos tyrimo rezultatas](vaizdai/matavimai.png)
+
+
+# Studentų pažymių apdorojimas — v1.5
+
+## Versijos pakeitimai
+
+V1.5 sukurta abstrakti bazinė klasė Zmogus. Studentas klasė viešai paveldi iš Zmogus ir išlaiko v1.2 logiką, trijų metodų taisyklę, įvesties ir išvesties operatorius.
+
+## Klasių sandara
+
+| Klasė | Paskirtis | Duomenys |
+|---|---|---|
+| `Zmogus` | Abstrakti bazinė klasė bendriems žmogaus duomenims ir spausdinimo sąsajai. | Vardas ir pavardė. |
+| `Studentas` | Konkreti išvestinė klasė, papildanti žmogaus duomenis pažymiais. | ND pažymiai ir egzaminas. Vardas bei pavardė paveldimi. |
+
+```cpp
+class Studentas : public Zmogus
+```
+
+Bazinės klasės duomenys yra privatūs. Jie perskaitomi per viešus getVardas ir getPavarde metodus.
+
+
+## Abstraktumas ir virtualūs metodai
+
+Zmogus klasėje deklaruotas grynas virtualus metodas:
+
+```cpp
+virtual void spausdinti(std::ostream& isvestis) const = 0;
+```
+
+Dėl šio metodo Zmogus klasė yra abstrakti ir jos objekto tiesiogiai sukurti negalima.
+
+Studentas klasė pateikia realizaciją:
+
+```cpp
+void spausdinti(std::ostream& isvestis) const override;
+```
+
+Override leidžia kompiliatoriui patikrinti, ar metodas teisingai perrašo bazinės klasės virtualų metodą.
+
+Spausdinimas veikia ir per bazinės klasės nuorodą ar rodyklę. Kai ji nurodo Studentas objektą, vykdoma Studentas::spausdinti realizacija.
+
+Bazinės klasės destruktorius virtualus:
+
+```cpp
+virtual ~Zmogus() = default;
+```
+
+Tai leidžia teisingai sunaikinti Studentas objektą per Zmogus tipo rodyklę.
+
+## Trijų metodų taisyklė išvestinėje klasėje
+
+| Metodas | V1.5 realizacija |
+|---|---|
+| Kopijavimo konstruktorius | `Zmogus(kitas)` nukopijuoja bazinę dalį, tada kopijuojami ND ir egzaminas. |
+| Kopijavimo priskyrimas | Po priskyrimo sau patikros kviečiamas `Zmogus::operator=(kitas)`, tada priskiriami pažymiai. |
+| Destruktorius | Sunaikinami Studentas nariai ir bazinė Zmogus dalis. String ir vector automatiškai atlaisvina savo valdomą atmintį. |
+
+Kopijos turi atskiras ND pažymių saugyklas. Originalo pakeitimas nekeičia ankstesnių kopijų.
+
+Išlaikytos ir numatytosios perkėlimo operacijos su noexcept.
+
+## Išlikęs v1.2 veikimas
+
+- Rankinis įvedimas viena eilute, naudojant operator>>.
+- Netinkamų pažymių atmetimas ir galimybė įvestį kartoti.
+- Automatinis pažymių ir studentų failų generavimas.
+- Failų skaitymas į vector arba list.
+- Galutinio balo skaičiavimas pagal ND vidurkį arba medianą.
+- Trys studentų skirstymo strategijos.
+- Rezultatų išvedimas į ekraną ir failus.
+- Trijų metodų demonstracija ir spartos tyrimas.
+
+Operatorius << perduoda spausdinimą virtualiam Studentas::spausdinti metodui.
+
+Įrašo formatas išlieka:
+
+```text
+Vardas Pavarde ND1 ND2 ... Egzaminas
+```
+
+Pavyzdys:
+
+```text
+Jonas Jonaitis 2 4 6
+```
+
+## Projekto failai
+
+| Failas | Paskirtis |
+|---|---|
+| `zmogus.h` | Abstrakti bazinė klasė. |
+| `studentas.h` | Išvestinės klasės deklaracija. |
+| `studentas.cpp` | Kopijavimas, priskyrimas, destruktorius, virtualus spausdinimas ir srautų operatoriai. |
+| `funkcijos.cpp` | Įvedimas, failai, pažymių skaičiavimas, skirstymas ir spartos tyrimas. |
+| `v0.1_projektas.cpp` | Pagrindinės programos meniu. |
+| `demonstracija.cpp` | Trijų metodų ir kopijų nepriklausomumo demonstracija. |
+| `paveldejimo_demo.cpp` | Abstraktumo, paveldėjimo ir virtualaus metodo demonstracija. |
+
+## Kompiliavimas ir paleidimas
+
+Reikalingas C++17 palaikantis g++.
+
+### Pagrindinė programa
+
+```powershell
+g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic v0.1_projektas.cpp funkcijos.cpp studentas.cpp -o studentai.exe
+.\studentai.exe
+```
+
+### Trijų metodų demonstracija
+
+```powershell
+g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -DSTUDENTAS_DEMO demonstracija.cpp studentas.cpp -o studentas_demo.exe
+.\studentas_demo.exe
+```
+
+### Paveldėjimo demonstracija
+
+```powershell
+g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -DSTUDENTAS_DEMO paveldejimo_demo.cpp studentas.cpp -o paveldejimo_demo.exe
+.\paveldejimo_demo.exe
+```
+
+STUDENTAS_DEMO įjungia destruktoriaus pranešimus demonstracijose.
+
+### Draudimo sukurti Zmogus objektą demonstracija
+
+```powershell
+g++ -std=c++17 -DTIKRINTI_ABSTRAKTUMA -fsyntax-only paveldejimo_demo.cpp
+```
+
+Ši komanda specialiai turi baigtis kompiliavimo klaida, nes įjungia eilutę:
+
+```cpp
+Zmogus negalimas;
+```
+
+
+Įprastos programos kompiliuojamos be TIKRINTI_ABSTRAKTUMA parinkties.
+
+### CMake Windows aplinkoje
+
+Reikalingi CMake, g++ ir mingw32-make.
+
+```powershell
+cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+cmake --install build --prefix "$PWD/diegimas"
+```
+
+Paleidžiamos programos:
+
+```powershell
+.\diegimas\bin\studentai.exe
+.\diegimas\bin\studentas_demo.exe
+.\diegimas\bin\paveldejimo_demo.exe
+```
