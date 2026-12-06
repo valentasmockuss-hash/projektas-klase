@@ -608,3 +608,14 @@ Paleidžiamos programos:
 .\diegimas\bin\studentas_demo.exe
 .\diegimas\bin\paveldejimo_demo.exe
 ```
+## V1.5 demonstracijų nuotraukos
+
+### Paveldėjimas ir virtualūs metodai
+
+![Paveldėjimas, virtualus spausdinimas ir objekto sunaikinimas](vaizdai/v15_paveldejimas.png)
+
+### Abstrakčios klasės objekto kūrimo draudimas
+
+Kompiliavimo klaida patvirtina, kad Zmogus objekto tiesiogiai sukurti negalima.
+
+![Abstrakčios klasės objekto kūrimo klaida](vaizdai/v15_abstraktumas.png)
