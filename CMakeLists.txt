@@ -29,3 +29,10 @@ add_executable(studentas_demo
 target_compile_definitions(studentas_demo PRIVATE STUDENTAS_DEMO)
 
 install(TARGETS studentas_demo RUNTIME DESTINATION bin)
+add_executable(paveldejimo_demo
+    paveldejimo_demo.cpp
+    studentas.cpp
+)
+target_compile_definitions(paveldejimo_demo PRIVATE STUDENTAS_DEMO)
+
+install(TARGETS paveldejimo_demo RUNTIME DESTINATION bin)
