@@ -20,3 +20,30 @@ TEST_CASE("Konstruktorius su duomenimis issaugo visas reiksmes") {
     CHECK(s.getNd() == pazymiai);
     CHECK(s.getEgzaminas() == 6);
 }
+
+TEST_CASE("Kopijavimo konstruktorius sukuria nepriklausoma kopija") {
+    Studentas originalas("Jonas", "Jonaitis", {2, 4}, 6);
+    const Studentas kopija(originalas);
+
+    originalas = Studentas("Ona", "Onaite", {8, 10}, 9);
+
+    const std::vector<int> tiketiniNd{2, 4};
+    CHECK(kopija.getVardas() == "Jonas");
+    CHECK(kopija.getPavarde() == "Jonaitis");
+    CHECK(kopija.getNd() == tiketiniNd);
+    CHECK(kopija.getEgzaminas() == 6);
+}
+
+TEST_CASE("Kopijavimo priskyrimas pakeicia visus gavėjo duomenis") {
+    const Studentas saltinis("Ona", "Onaite", {8, 10}, 9);
+    Studentas gavejas("Jonas", "Jonaitis", {2}, 6);
+
+    gavejas = saltinis;
+
+    const std::vector<int> tiketiniNd{8, 10};
+    CHECK(gavejas.getVardas() == "Ona");
+    CHECK(gavejas.getPavarde() == "Onaite");
+    CHECK(gavejas.getNd() == tiketiniNd);
+    CHECK(gavejas.getEgzaminas() == 9);
+    CHECK(gavejas.getNd().data() != saltinis.getNd().data());
+}
