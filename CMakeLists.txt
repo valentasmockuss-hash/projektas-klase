@@ -43,3 +43,22 @@ if(BUILD_TESTING)
     add_test(NAME studento_kopijavimas COMMAND studentas_demo)
     add_test(NAME studento_paveldejimas COMMAND paveldejimo_demo)
 endif()
+
+if(BUILD_TESTING)
+    set(DOCTEST_DIR "${CMAKE_CURRENT_BINARY_DIR}/doctest-2.4.11")
+    if(NOT EXISTS "${DOCTEST_DIR}/doctest/doctest.h")
+        find_package(Git REQUIRED)
+        execute_process(
+            COMMAND "${GIT_EXECUTABLE}" clone --depth 1 --branch v2.4.11
+                https://github.com/doctest/doctest.git "${DOCTEST_DIR}"
+            RESULT_VARIABLE doctest_busena
+        )
+        if(NOT doctest_busena STREQUAL "0")
+            message(FATAL_ERROR "Nepavyko atsisiusti doctest.")
+        endif()
+    endif()
+
+    add_executable(studentu_testai testai.cpp studentas.cpp)
+    target_include_directories(studentu_testai SYSTEM PRIVATE "${DOCTEST_DIR}")
+    add_test(NAME studentu_unit_testai COMMAND studentu_testai)
+endif()
