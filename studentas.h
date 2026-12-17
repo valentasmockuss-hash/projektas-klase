@@ -15,8 +15,7 @@ private:
     int egzaminas_ = 0;
 
 public:
-    Studentas() = default;
-
+    Studentas(): vardas_(""), pavarde_(""), nd_(), egzaminas_(0) {}
     Studentas(std::string vardas,
               std::string pavarde,
               std::vector<int> nd,
@@ -29,8 +28,21 @@ public:
     Studentas(const Studentas& kitas);
     Studentas& operator=(const Studentas& kitas);
 
-    Studentas(Studentas&&) noexcept = default;
-    Studentas& operator=(Studentas&&) noexcept = default;
+    Studentas(Studentas&& kitas) noexcept
+    : vardas_(std::move(kitas.vardas_)),
+      pavarde_(std::move(kitas.pavarde_)),
+      nd_(std::move(kitas.nd_)),
+      egzaminas_(std::exchange(kitas.egzaminas_, 0)) {}
+
+    Studentas& operator=(Studentas&& kitas) noexcept {
+        if (this!=&kitas) {
+            vardas_=std::move(kitas.vardas_);
+            pavarde_=std::move(kitas.pavarde_);
+            nd_=std::move(kitas.nd_);
+            egzaminas_=std::exchange(kitas.egzaminas_, 0);
+    }
+    return *this;
+}
 
     ~Studentas();
     

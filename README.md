@@ -18,7 +18,8 @@ Metodai deklaruoti studentas.h ir realizuoti studentas.cpp.
 
 Kopijuojant ND vektorių sukuriama atskira pažymių saugykla. Vieno studento pakeitimas nepakeičia jo kopijų.
 
-Išlaikytos ir numatytosios perkėlimo operacijos su noexcept.
+Realizuotas numatytasis konstruktorius, perkelimo konstruktorius
+ir perkelimo priskyrimo operatorius su noexcept.
 
 ĮVESTIES IR IŠVESTIES OPERATORIAI:
 
