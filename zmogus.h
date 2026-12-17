@@ -1,9 +1,9 @@
 #ifndef ZMOGUS_H
 #define ZMOGUS_H
 
+#include <iostream>
 #include <string>
 #include <utility>
-#include <ostream>
 
 class Zmogus {
 private:
@@ -11,20 +11,42 @@ private:
     std::string pavarde_;
 
 protected:
-    Zmogus()=default;
+    Zmogus() : vardas_(""), pavarde_("") {}
 
     Zmogus(std::string vardas, std::string pavarde)
         : vardas_(std::move(vardas)),
           pavarde_(std::move(pavarde)) {}
 
-    Zmogus(const Zmogus&)=default;
-    Zmogus& operator=(const Zmogus&)=default;
+    Zmogus(const Zmogus& kitas)
+        : vardas_(kitas.vardas_),
+          pavarde_(kitas.pavarde_) {}
 
-    Zmogus(Zmogus&&) noexcept=default;
-    Zmogus& operator=(Zmogus&&) noexcept=default;
+    Zmogus& operator=(const Zmogus& kitas) {
+        if (this != &kitas) {
+            vardas_ = kitas.vardas_;
+            pavarde_ = kitas.pavarde_;
+        }
+        return *this;
+    }
+
+    Zmogus(Zmogus&& kitas) noexcept
+        : vardas_(std::move(kitas.vardas_)),
+          pavarde_(std::move(kitas.pavarde_)) {}
+
+    Zmogus& operator=(Zmogus&& kitas) noexcept {
+        if (this != &kitas) {
+            vardas_ = std::move(kitas.vardas_);
+            pavarde_ = std::move(kitas.pavarde_);
+        }
+        return *this;
+    }
 
 public:
-    virtual ~Zmogus()=default;
+    virtual ~Zmogus() noexcept {
+#ifdef STUDENTAS_DEMO
+        std::cout << "[Zmogus] Naikinama bazine dalis\n";
+#endif
+    }
 
     const std::string& getVardas() const {
         return vardas_;

@@ -14,7 +14,7 @@ private:
     int egzaminas_ = 0;
 
 public:
-    Studentas() = default;
+    Studentas(): Zmogus(), nd_(), egzaminas_(0) {}
 
     Studentas(std::string vardas,
               std::string pavarde,
@@ -27,8 +27,19 @@ public:
     Studentas(const Studentas& kitas);
     Studentas& operator=(const Studentas& kitas);
 
-    Studentas(Studentas&&) noexcept = default;
-    Studentas& operator=(Studentas&&) noexcept = default;
+Studentas(Studentas&& kitas) noexcept
+    :Zmogus(std::move(kitas)),
+    nd_(std::move(kitas.nd_)),
+    egzaminas_(std::exchange(kitas.egzaminas_, 0)) {}
+
+Studentas& operator=(Studentas&& kitas) noexcept {
+    if (this!=&kitas) {
+        Zmogus::operator=(std::move(kitas));
+        nd_=std::move(kitas.nd_);
+        egzaminas_=std::exchange(kitas.egzaminas_, 0);
+    }
+    return *this;
+}
 
     ~Studentas() override;
 

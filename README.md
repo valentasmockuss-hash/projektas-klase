@@ -495,7 +495,11 @@ Spausdinimas veikia ir per bazinės klasės nuorodą ar rodyklę. Kai ji nurodo 
 Bazinės klasės destruktorius virtualus:
 
 ```cpp
-virtual ~Zmogus() = default;
+virtual ~Zmogus() noexcept {
+#ifdef STUDENTAS_DEMO
+    std::cout << "[Zmogus] Naikinama bazine dalis\n";
+#endif
+}
 ```
 
 Tai leidžia teisingai sunaikinti Studentas objektą per Zmogus tipo rodyklę.
@@ -510,7 +514,10 @@ Tai leidžia teisingai sunaikinti Studentas objektą per Zmogus tipo rodyklę.
 
 Kopijos turi atskiras ND pažymių saugyklas. Originalo pakeitimas nekeičia ankstesnių kopijų.
 
-Išlaikytos ir numatytosios perkėlimo operacijos su noexcept.
+Abiejose klasėse rankiniu būdu realizuoti numatytieji,
+kopijavimo ir perkėlimo konstruktoriai, priskyrimo operatoriai
+bei destruktoriai. Perkėlimo operacijoms naudojami
+std::move ir std::exchange.
 
 ## Išlikęs v1.2 veikimas
 
