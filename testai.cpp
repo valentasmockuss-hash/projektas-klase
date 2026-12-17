@@ -1,6 +1,7 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include <doctest/doctest.h>
 #include "studentas.h"
+#include <utility>
 
 TEST_CASE("Numatytasis konstruktorius sukuria tuscia studenta") {
     const Studentas s;
@@ -46,4 +47,30 @@ TEST_CASE("Kopijavimo priskyrimas pakeicia visus gavėjo duomenis") {
     CHECK(gavejas.getNd() == tiketiniNd);
     CHECK(gavejas.getEgzaminas() == 9);
     CHECK(gavejas.getNd().data() != saltinis.getNd().data());
+}
+
+TEST_CASE("Perkelimo konstruktorius perima studento duomenis") {
+    Studentas saltinis("Jonas", "Jonaitis", {2, 4}, 6);
+    const Studentas perkeltas(std::move(saltinis));
+
+    const std::vector<int> tiketiniNd{2, 4};
+    CHECK(perkeltas.getVardas() == "Jonas");
+    CHECK(perkeltas.getPavarde() == "Jonaitis");
+    CHECK(perkeltas.getNd() == tiketiniNd);
+    CHECK(perkeltas.getEgzaminas() == 6);
+    CHECK(saltinis.getEgzaminas() == 0);
+}
+
+TEST_CASE("Perkelimo priskyrimas pakeicia gavejo duomenis") {
+    Studentas saltinis("Ona", "Onaite", {8, 10}, 9);
+    Studentas gavejas("Jonas", "Jonaitis", {2}, 6);
+
+    gavejas = std::move(saltinis);
+
+    const std::vector<int> tiketiniNd{8, 10};
+    CHECK(gavejas.getVardas() == "Ona");
+    CHECK(gavejas.getPavarde() == "Onaite");
+    CHECK(gavejas.getNd() == tiketiniNd);
+    CHECK(gavejas.getEgzaminas() == 9);
+    CHECK(saltinis.getEgzaminas() == 0);
 }
