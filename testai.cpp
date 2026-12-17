@@ -3,6 +3,7 @@
 #include "studentas.h"
 #include <utility>
 #include <sstream>
+#include <memory>
 
 TEST_CASE("Numatytasis konstruktorius sukuria tuscia studenta") {
     const Studentas s;
@@ -103,4 +104,34 @@ TEST_CASE("Netinkamas pazymys atmetamas ir studentas nepakeiciamas") {
     CHECK(s.getPavarde() == "Jonaitis");
     CHECK(s.getNd() == tiketiniNd);
     CHECK(s.getEgzaminas() == 6);
+}
+
+TEST_CASE("Spausdinant per Zmogus nuoroda kvieciamas Studentas metodas") {
+    const Studentas studentas("Jonas", "Jonaitis", {2, 4}, 6);
+    const Zmogus& zmogus = studentas;
+
+    std::ostringstream isvestis;
+    zmogus.spausdinti(isvestis);
+
+    CHECK(isvestis.str() == "Jonas Jonaitis 2 4 6");
+}
+
+TEST_CASE("Naikinant per Zmogus rodykle kvieciamas isvestines klases destruktorius") {
+    struct StebimasStudentas : Studentas {
+        bool& sunaikintas;
+
+        explicit StebimasStudentas(bool& busena) : sunaikintas(busena) {}
+
+        ~StebimasStudentas() override {
+            sunaikintas = true;
+        }
+    };
+
+    bool sunaikintas = false;
+    std::unique_ptr<Zmogus> zmogus =
+        std::make_unique<StebimasStudentas>(sunaikintas);
+
+    CHECK_FALSE(sunaikintas);
+    zmogus.reset();
+    CHECK(sunaikintas);
 }
