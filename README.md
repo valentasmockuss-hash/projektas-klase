@@ -1,3 +1,54 @@
+## v2.0 – dokumentacija ir automatiniai testai
+
+Pagrindas – pataisyta v1.5 versija su abstrakčia klase `Zmogus`
+ir iš jos paveldinčia klase `Studentas`. Pridėta Doxygen dokumentacija
+ir automatiniai klasės testai su `doctest`.
+
+### Kompiliavimas ir naudojimas („Windows“)
+
+Reikia C++17 palaikančio `g++`, CMake, MinGW Make ir Git.
+Pirmą kartą konfigūruojant testus CMake atsisiunčia `doctest` 2.4.11.
+
+```powershell
+cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+cmake --build build --parallel 2
+.\build\studentai.exe
+```
+
+Darbo pavyzdys: meniu rinktis `4` (skaityti failą), tada `1` (`vector`)
+ir įvesti `strategiju_testas.txt`. Rezultatus parodo `2`, o `0` uždaro programą.
+
+Norint įdiegti programą į vietinį aplanką:
+
+```powershell
+cmake --install build --prefix diegimas
+.\diegimas\bin\studentai.exe
+```
+
+### Testų rezultatai
+
+```powershell
+.\build\studentu_testai.exe
+ctest --test-dir build --output-on-failure
+```
+
+| Patikrinimas | Kas tikrinama | Rezultatas |
+|---|---|---|
+| `doctest` | Konstruktoriai, kopijavimas, perkėlimas, įvestis, išvestis, virtualus spausdinimas ir naikinimas | 10/10 |
+| `CTest` | Kopijavimo demonstracija, paveldėjimo demonstracija ir visas `doctest` rinkinys | 3/3 |
+
+CTest skaičiuoja visą `doctest` rinkinį kaip vieną iš trijų paleidžiamų patikrinimų.
+
+![v2.0 testų rezultatai](vaizdai/testai_v20.png)
+
+### Doxygen dokumentacija
+
+Atsisiuntus projektą, naršyklėje atidaryti `doxygen/html/index.html`.
+Skiltyje **Classes** pateikti `Studentas`, `Zmogus` ir jų metodų aprašai.
+Norint sugeneruoti dokumentaciją iš naujo, projekto aplanke paleisti `doxygen Doxyfile`.
+
+![Studentas klasės dokumentacija](vaizdai/doxygen_v20.png)
+
 STUDENTŲ PAŽYMIŲ APDOROJIMAS 1.2
 
 VERSIJOS PAKEITIMAI
