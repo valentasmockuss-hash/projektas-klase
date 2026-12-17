@@ -5,6 +5,8 @@
 #include <string>
 #include <utility>
 
+/// @brief Abstrakti bazinė klasė, sauganti vardą ir pavardę.
+
 class Zmogus {
 private:
     std::string vardas_;
@@ -55,7 +57,8 @@ public:
     const std::string& getPavarde() const {
         return pavarde_;
     }
-
+    
+/// Išveda objekto duomenis į pateiktą srautą. Realizaciją pateikia išvestinė klasė.
     virtual void spausdinti(std::ostream& isvestis) const = 0;
 };
 
