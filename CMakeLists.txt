@@ -36,3 +36,10 @@ add_executable(paveldejimo_demo
 target_compile_definitions(paveldejimo_demo PRIVATE STUDENTAS_DEMO)
 
 install(TARGETS paveldejimo_demo RUNTIME DESTINATION bin)
+
+include(CTest)
+
+if(BUILD_TESTING)
+    add_test(NAME studento_kopijavimas COMMAND studentas_demo)
+    add_test(NAME studento_paveldejimas COMMAND paveldejimo_demo)
+endif()
