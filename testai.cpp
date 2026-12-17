@@ -2,6 +2,7 @@
 #include <doctest/doctest.h>
 #include "studentas.h"
 #include <utility>
+#include <sstream>
 
 TEST_CASE("Numatytasis konstruktorius sukuria tuscia studenta") {
     const Studentas s;
@@ -73,4 +74,33 @@ TEST_CASE("Perkelimo priskyrimas pakeicia gavejo duomenis") {
     CHECK(gavejas.getNd() == tiketiniNd);
     CHECK(gavejas.getEgzaminas() == 9);
     CHECK(saltinis.getEgzaminas() == 0);
+}
+TEST_CASE("Studento irasas nuskaitomas ir isvedamas tuo paciu formatu") {
+    std::istringstream ivestis("Jonas Jonaitis 0 10 6\n");
+    Studentas s;
+
+    ivestis >> s;
+    REQUIRE_FALSE(ivestis.fail());
+
+    const std::vector<int> tiketiniNd{0, 10};
+    CHECK(s.getNd() == tiketiniNd);
+    CHECK(s.getEgzaminas() == 6);
+
+    std::ostringstream isvestis;
+    isvestis << s;
+    CHECK(isvestis.str() == "Jonas Jonaitis 0 10 6");
+}
+
+TEST_CASE("Netinkamas pazymys atmetamas ir studentas nepakeiciamas") {
+    Studentas s("Jonas", "Jonaitis", {2, 4}, 6);
+    std::istringstream ivestis("Ona Onaite 11 8\n");
+
+    ivestis >> s;
+
+    CHECK(ivestis.fail());
+    const std::vector<int> tiketiniNd{2, 4};
+    CHECK(s.getVardas() == "Jonas");
+    CHECK(s.getPavarde() == "Jonaitis");
+    CHECK(s.getNd() == tiketiniNd);
+    CHECK(s.getEgzaminas() == 6);
 }
