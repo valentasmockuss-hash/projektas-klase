@@ -1,0 +1,27 @@
+var funkcijos_8h =
+[
+    [ "galutinis", "funkcijos_8h.html#a7e9b91907d2bcc3693fc145e34477a4a", null ],
+    [ "generuotiFaila", "funkcijos_8h.html#a86483b463e8955ab6dfe0b24b00acc64", null ],
+    [ "generuotiStudenta", "funkcijos_8h.html#a6a73b0c35c030b79579d27e18635d6d8", null ],
+    [ "irasytiGrupe", "funkcijos_8h.html#acb8ea9e60d9b2768dfb36154a75ad326", null ],
+    [ "irasytiGrupe", "funkcijos_8h.html#a45ad48417baf127e1e24e9d248bbced8", null ],
+    [ "ivestiSkaiciu", "funkcijos_8h.html#afb47e95364df7593a10477738bb1064e", null ],
+    [ "ivestiStudenta", "funkcijos_8h.html#ad8e6774d0b5de64b09cbada0b206921e", null ],
+    [ "ivestiStudenta", "funkcijos_8h.html#a8ab919c5578cdbe6eeeeb9bedaa8c816", null ],
+    [ "mediana", "funkcijos_8h.html#a82db90e7c0ab06058206c3ecc28dcccc", null ],
+    [ "pagalPavarde", "funkcijos_8h.html#ab63d5bd2ad8c660d2adaeab6d10fffbf", null ],
+    [ "pagalVarda", "funkcijos_8h.html#af420713f422d310a32c83f81f2d3b353", null ],
+    [ "skaitytiFaila", "funkcijos_8h.html#a1aafc13fb1807b3b455d45a66f3aaad9", null ],
+    [ "skaitytiFaila", "funkcijos_8h.html#a39825ef64c968b05fa406b1dc5e1785d", null ],
+    [ "skirstytiAntra", "funkcijos_8h.html#adfc2e7c2159ccd3b4a678d36376e4c87", null ],
+    [ "skirstytiAntra", "funkcijos_8h.html#a59593c7af2ee879fc6c7b9be8be0802e", null ],
+    [ "skirstytiPirma", "funkcijos_8h.html#a2ac4d82199d7863e12ffad992b329a43", null ],
+    [ "skirstytiPirma", "funkcijos_8h.html#ac7acfededd1712640cefc435f548bf3a", null ],
+    [ "skirstytiStudentus", "funkcijos_8h.html#ad2465fd902f025cd82861844df989d5e", null ],
+    [ "skirstytiStudentus", "funkcijos_8h.html#a71ae5ffa6024e01da19a8c515d709d57", null ],
+    [ "skirstytiTrecia", "funkcijos_8h.html#af3d59772e93ef027f6ba7fa0b85325c2", null ],
+    [ "skirstytiTrecia", "funkcijos_8h.html#a1b93a8cab6c60a45266b3c88d031de10", null ],
+    [ "spausdinti", "funkcijos_8h.html#a37873c075b11575bf71cff40535df6bc", null ],
+    [ "tirtiSparta", "funkcijos_8h.html#a507332a465bbb7b2224a1ac37f03c6ce", null ],
+    [ "vidurkis", "funkcijos_8h.html#a9abb32fb9aee99ca159dc51f7758177e", null ]
+];
