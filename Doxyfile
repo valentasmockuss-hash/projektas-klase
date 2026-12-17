@@ -1,0 +1,25 @@
+PROJECT_NAME = "Studentų pažymių apdorojimas"
+PROJECT_NUMBER = "v2.0"
+PROJECT_BRIEF = "Studentų duomenų apdorojimas ir skirstymas"
+
+OUTPUT_DIRECTORY = doxygen
+INPUT_ENCODING = UTF-8
+
+INPUT = studentas.h zmogus.h studentas.cpp funkcijos.h
+FILE_PATTERNS = *.h *.cpp
+
+EXTRACT_ALL = YES
+EXTRACT_PRIVATE = YES
+EXTRACT_STATIC = YES
+
+SOURCE_BROWSER = YES
+INLINE_SOURCES = YES
+
+GENERATE_HTML = YES
+HTML_OUTPUT = html
+
+GENERATE_LATEX = NO
+HAVE_DOT = NO
+
+QUIET = YES
+WARNINGS = YES
